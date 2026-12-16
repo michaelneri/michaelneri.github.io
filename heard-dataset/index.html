@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEARD — Listening Examples</title>
+<meta name="description" content="HEARD: a multi-channel bilateral dataset for distant conversational speech processing in hearables. Recordings and distant speech enhancement examples with spectrograms.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="samples.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Hearable Ear-Array Recordings Dataset</p>
+    <h1>HEARD: A Multi-Channel Bilateral Dataset for Distant Conversational Speech Processing in Hearables</h1>
+    <p class="authors">Michael Neri, Trung Van, Umar Zubair, Tuomas Virtanen</p>
+    <p class="affil">Faculty of Information Technology and Communication Sciences, Tampere University, Finland</p>
+    <nav class="links">
+      <!-- when the repository is public, replace the next line with:
+      <a class="btn primary" href="https://github.com/michaelneri/heard-dataset">Code</a> -->
+      <span class="btn disabled" title="The code repository will be public on release">Code (GitHub, soon)</span>
+      <span class="btn disabled" title="The Zenodo record will be linked on release">Dataset (Zenodo, soon)</span>
+      <span class="btn disabled" title="Under review">Paper (IEEE TASLP, under review)</span>
+    </nav>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#dataset">Recordings</a>
+    <a href="#ovad">Own voice detection</a>
+    <a href="#distance">Distance estimation</a>
+    <a href="#enhancement">Speech enhancement</a>
+    <a href="#cite">Citation</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section>
+    <p class="lead">In every HEARD session, <strong>both</strong> conversational partners wear a bilateral hearable array (three microphones per ear) and a close-talk reference microphone, all recorded sample-synchronously. Because both ends of every acoustic path are captured, voice-activity labels, a pseudo-clean enhancement target at the listener's ear and the inter-speaker distance are derived automatically, without manual annotation.</p>
+    <ul class="stats">
+      <li><b>179</b><span>sessions</span></li>
+      <li><b>12.9 h</b><span>both listener views</span></li>
+      <li><b>25</b><span>speaker pairs</span></li>
+      <li><b>11</b><span>real rooms</span></li>
+      <li><b>16</b><span>synchronised channels</span></li>
+    </ul>
+  </section>
+
+  <section id="dataset">
+    <h2>The recordings</h2>
+    <p id="dataset-info" class="muted"></p>
+    <p class="legend">
+      <span class="swatch s1"></span>speaker 1 talking
+      <span class="swatch s2"></span>speaker 2 talking
+      <span class="sep">·</span> spectrograms 0–8 kHz, 60 dB range, each on its own scale
+    </p>
+    <div id="dataset-grid" class="grid"></div>
+  </section>
+
+  <p class="tasks-intro">HEARD comes with three benchmark tasks, each with ground truth derived automatically from the close-talk references.</p>
+
+  <section id="ovad">
+    <h2><span class="num">1</span> Own voice activity detection</h2>
+    <p>Is the person wearing the device talking? The ground truth comes from the two close-talk microphones: the wearer is labelled active when their own reference is audible and at least 3 dB louder than the partner's. The detectors see only the six ear microphones: an energy threshold on $x^{(i)}_{R,2}$, and logistic regression and a random forest on MFCCs and energy of every channel (official-split models of Table II). Below, speaker 1 is the wearer, on the same excerpt as above.</p>
+    <div class="controls"><div class="seg" id="ovad-tabs" role="tablist" aria-label="Noise condition"></div></div>
+    <p id="ovad-info" class="muted"></p>
+    <div class="wide card" id="ovad-card"></div>
+  </section>
+
+  <section id="distance">
+    <h2><span class="num">2</span> Speaker distance estimation</h2>
+    <p>How far away is the talker? Since the close-talk and ear microphones share one clock, the estimated acoustic path $\hat{h}^{(i)}$ from the talker's mouth to the listener's ear starts at the propagation delay $\tau^{(i)}$: the time-of-flight label is $d^{(i)} = c \tau^{(i)}$ with $c = 343$ m/s, where $\tau^{(i)}$ is read where the envelope of $\hat{h}^{(i)}$, low-passed at 3 kHz, first reaches 70% of its maximum. A convolutional recurrent network then has to estimate $d^{(i)}$ blindly, from the listener's ear signal alone (single channel, Table III). Three test sessions:</p>
+    <div id="dist-grid" class="grid"></div>
+    <div class="scatter card">
+      <img id="dist-scatter" alt="CRNN prediction against time-of-flight label for every official test case">
+      <p id="dist-scatter-cap" class="muted"></p>
+    </div>
+  </section>
+
+  <section id="enhancement">
+    <h2><span class="num">3</span> Distant speech enhancement</h2>
+    <p>The task: recover the talker's speech <em>as it arrives at the listener's ear</em> (the pseudo-clean target $\hat{s} = \hat{h}^{(i)} * r^{(\bar{\imath})}$), from the listener's own microphones, while the listener is silent. Spatialised noise from MUSAN is added to all six microphones. All examples are from the <strong>test set</strong> (rooms unseen in training); the networks are trained from scratch on HEARD (seed 0 of Tables IV–V). The examples are the English test sessions, and the 6 s clips within them, where the networks' outputs are most intelligible (highest STOI).</p>
+    <div class="controls">
+      <div class="seg" id="clip-tabs" role="tablist" aria-label="Example"></div>
+      <div class="seg" id="cond-tabs" role="tablist" aria-label="Noise condition"></div>
+    </div>
+    <p id="clip-info" class="muted"></p>
+    <p class="legend">
+      <span class="swatch talker"></span>talker active
+      <span class="sep">·</span> STOI and SI-SDRi on this 6 s clip
+      <span class="sep">·</span> microphones: $x^{(i)}_{R,2}$ right-ear reference, $\mathbf{x}^{(i)}_{R}$ right ear (3), $[x^{(i)}_{R,2}, x^{(i)}_{L,2}]$ one per ear, $\mathbf{x}^{(i)}$ both ears (6)
+    </p>
+    <div id="enh-groups"></div>
+    <p class="note">Audio is loudness-normalised for listening. Each spectrogram is scaled by its optimal gain towards the target (as in SI-SDR) and all panels of a clip share one colour scale, so brightness reflects content, not output level. Conv-TasNet has 10 ms and DeepFilterNet3 about 40 ms algorithmic latency.</p>
+  </section>
+
+  <section id="cite">
+    <h2>Citation</h2>
+    <div class="bib">
+      <button class="copy" type="button" aria-label="Copy BibTeX">Copy</button>
+<pre id="bibtex">@article{neri2026heard,
+  author  = {Neri, Michael and Van, Trung and Zubair, Umar and Virtanen, Tuomas},
+  title   = {{HEARD}: A Multi-Channel Bilateral Dataset for Distant
+             Conversational Speech Processing in Hearables},
+  journal = {IEEE Transactions on Audio, Speech, and Language Processing},
+  year    = {2026}
+}</pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Dataset and code released under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The recordings contain the voices of volunteers who consented to open release under pseudonyms; please do not attempt to re-identify them. Noise from <a href="https://www.openslr.org/17/">MUSAN</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>
