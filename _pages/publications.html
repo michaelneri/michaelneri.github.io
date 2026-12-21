@@ -1,36 +1,28 @@
 ---
-layout: archive
+layout: page
 title: "Publications"
+eyebrow: "Research output"
+lead: "Journal articles on audio, speech and multimedia quality. The full list, including conference papers, is on Google Scholar."
 permalink: /publications/
-author_profile: true
+author_profile: false
 ---
-
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
 {% include base_path %}
 
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
+<div class="pub-filters">
+  {% if site.author.googlescholar %}<a class="btn-pill btn-pill--outline" href="{{ site.author.googlescholar }}">Google Scholar</a>{% endif %}
+  {% if site.author.orcid %}<a class="btn-pill btn-pill--outline" href="{{ site.author.orcid }}">ORCID</a>{% endif %}
+  {% if site.author.researchgate %}<a class="btn-pill btn-pill--outline" href="{{ site.author.researchgate }}">ResearchGate</a>{% endif %}
+</div>
 
-
-
+{% assign pubs = site.publications | sort: "date" | reverse %}
+{% for category in site.publication_category %}
+  {% assign in_cat = pubs | where: "category", category[0] %}
+  {% if in_cat.size > 0 %}
+  <section class="page-section" aria-labelledby="cat-{{ category[0] }}">
+    <h2 id="cat-{{ category[0] }}">{{ category[1].title }}</h2>
+    <ol class="pub-list">
+      {% for post in in_cat %}{% include pub-item.html post=post %}{% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+{% endfor %}

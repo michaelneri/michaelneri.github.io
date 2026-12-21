@@ -1,0 +1,72 @@
+# Home page news, NEWEST FIRST: add new items at the top.
+# The home page shows the first 5 and folds the rest into "Show all".
+# type: award | accepted | submitted | milestone
+# text: Markdown (links allowed)
+
+- date: 2026-12-15
+  type: award
+  text: From 2027 I will be an Academy Member of the [EURASIP Academy](https://academy.eurasip.org/) programme!
+
+- date: 2026-09-24
+  type: submitted
+  text: Two papers submitted to IEEE ICASSP 2027, ["Few-Shot Calibration for Sim-to-Real Single-Channel Speaker Distance Estimation"](https://arxiv.org/abs/2609.29203) and ["Domain-Incremental Learning for Multi-Channel Replay Speech Detection"](https://arxiv.org/abs/2609.11194).
+
+- date: 2026-07-20
+  type: accepted
+  text: '"Acoustic Simulation Framework for Multi-channel Replay Speech Detection" accepted at IEEE MMSP 2026. İstanbul, here I come! [Paper](https://arxiv.org/abs/2509.14789)'
+
+- date: 2026-06-27
+  type: accepted
+  text: '"Dependence on Early and Late Reverberation of Single-Channel Speaker Distance Estimation" accepted at IWAENC. See you in Cremona! [Paper](https://arxiv.org/abs/2605.07694)'
+
+- date: 2026-05-18
+  type: award
+  text: Granted the two-year **Tampere Institute of Advanced Study Postdoctoral Fellowship** for the project **Audio Deepfake Detection using Spatial Audio**. [Tampere IAS](https://research.tuni.fi/tampere-ias/)
+
+- date: 2026-05-18
+  type: submitted
+  text: '"Acoustic Simulation Framework for Multi-channel Replay Speech Detection" submitted to IEEE MMSP 2026. [Paper](https://arxiv.org/abs/2509.14789)'
+
+- date: 2026-05-12
+  type: accepted
+  text: '"Multi-Channel Replay Speech Detection using Acoustic Maps" accepted at EUSIPCO 2026. See you in Bruges! [Paper](https://arxiv.org/abs/2602.16399)'
+
+- date: 2026-05-08
+  type: submitted
+  text: '"Dependence on Early and Late Reverberation of Single-Channel Speaker Distance Estimation" submitted to IWAENC. [Paper](https://arxiv.org/abs/2605.07694)'
+
+- date: 2026-01-15
+  type: accepted
+  text: '"Markerless emotion recognition from full-body movements for Social XR" accepted in *Signal Processing: Image Communication*. [Paper](https://www.sciencedirect.com/science/article/pii/S0923596526000123)'
+
+- date: 2025-06-13
+  type: submitted
+  text: '"Teleoperated Driving: a New Challenge for 3D Object Detection in Compressed Point Clouds" submitted to IEEE T-ITS. [Paper](https://arxiv.org/abs/2506.11804)'
+
+- date: 2025-05-20
+  type: accepted
+  text: Two papers accepted at EUSIPCO 2025, "Unsupervised Network Anomaly Detection with Autoencoders and Traffic Images" ([paper](https://arxiv.org/abs/2505.16650)) and "Impact of Microphone Array Mismatches to Learning-based Replay Speech Detection" ([paper](https://arxiv.org/abs/2503.07357)).
+
+- date: 2025-05-06
+  type: accepted
+  text: '"Multi-channel Replay Speech Detection using an Adaptive Learnable Beamformer" accepted in IEEE Open Journal of Signal Processing. [Paper](https://ieeexplore.ieee.org/document/10994395)'
+
+- date: 2025-04-30
+  type: milestone
+  text: 'Defended my Ph.D. thesis "Scene Understanding with Sound using Artificial Intelligence Techniques". [PDF](/files/Michael_Neri_PhD_Thesis_No_ACK.pdf) · [Slides](/files/Michael_Neri_Final_PhD_Presentation.pdf) · [EURASIP](https://theses.eurasip.org/document/scene-understanding-with-sound-using-artificial-intelligence-techniques/)'
+
+- date: 2025-03-10
+  type: accepted
+  text: '"Low-Complexity Patch-based No-Reference Point Cloud Quality Metric exploiting Weighted Structure and Texture Features" accepted in IEEE Transactions on Broadcasting. [Paper](https://arxiv.org/abs/2503.15001)'
+
+- date: 2025-03-10
+  type: submitted
+  text: '"Impact of Microphone Array Mismatches to Learning-based Replay Speech Detection" submitted to EUSIPCO 2025. [Paper](https://arxiv.org/abs/2503.07357)'
+
+- date: 2025-02-19
+  type: submitted
+  text: '"Multi-channel Replay Speech Detection using an Adaptive Learnable Beamformer" submitted to IEEE Open Journal of Signal Processing. [Paper](https://arxiv.org/abs/2502.13473)'
+
+- date: 2024-11-01
+  type: milestone
+  text: Joined the [Audio Research Group](https://research.tuni.fi/arg/) at Tampere University and submitted my Ph.D. thesis.

@@ -1,0 +1,32 @@
+{% include base_path %}
+{% assign post = include.post %}
+{% assign pid = post.url | slugify %}
+<li class="pub" id="{{ pid }}">
+  {% if post.image %}
+    <a class="pub__thumb" href="{{ base_path }}{{ post.url }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ base_path }}{{ post.image }}" alt="" loading="lazy">
+    </a>
+  {% else %}
+    <span class="pub__thumb pub__thumb--empty" aria-hidden="true">{{ post.date | date: "%Y" }}</span>
+  {% endif %}
+  <div class="pub__body">
+    <p class="pub__venue">{{ post.venue }} · {{ post.date | date: "%Y" }}</p>
+    <h3 class="pub__title"><a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a></h3>
+    {% if post.citation %}<p class="pub__authors">{% include pub-authors.html post=post %}</p>{% endif %}
+    {% if post.excerpt %}<p class="pub__excerpt">{{ post.excerpt | markdownify | strip_html | strip }}</p>{% endif %}
+    <div class="pub__actions">
+      {% if post.paperurl %}<a class="btn-pill btn-pill--sm btn-pill--solid" href="{{ post.paperurl }}">{% if post.paperurl contains ".pdf" %}PDF{% else %}Paper{% endif %}</a>{% endif %}
+      <a class="btn-pill btn-pill--sm btn-pill--outline" href="{{ base_path }}{{ post.url }}">Details</a>
+      {% if post.codeurl %}<a class="btn-pill btn-pill--sm btn-pill--outline" href="{{ post.codeurl }}">Code</a>{% endif %}
+      {% if post.citation %}
+      <details class="cite">
+        <summary class="btn-pill btn-pill--sm btn-pill--outline">Cite</summary>
+        <div class="cite__box">
+          <p class="cite__text" id="cite-{{ pid }}">{{ post.citation }}</p>
+          <button type="button" class="btn-pill btn-pill--sm btn-pill--outline copy-btn" data-copy="#cite-{{ pid }}">Copy</button>
+        </div>
+      </details>
+      {% endif %}
+    </div>
+  </div>
+</li>

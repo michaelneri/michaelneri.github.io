@@ -1,0 +1,41 @@
+---
+layout: default
+---
+{% include base_path %}
+<div id="main" role="main" class="site-page">
+  <article class="pub-page" itemscope itemtype="http://schema.org/ScholarlyArticle">
+    <a class="back" href="{{ base_path }}/publications/">← All publications</a>
+    <header class="page-head">
+      <p class="kicker">{{ page.venue }} · {{ page.date | date: "%Y" }}</p>
+      <h1 itemprop="headline">{{ page.title }}</h1>
+      {% if page.citation %}<p class="lead">{% include pub-authors.html post=page %}</p>{% endif %}
+      <div class="actions">
+        {% if page.paperurl %}<a class="btn-pill btn-pill--solid" href="{{ page.paperurl }}">{% if page.paperurl contains ".pdf" %}Download PDF{% else %}Read the paper{% endif %}</a>{% endif %}
+        {% if page.slidesurl %}<a class="btn-pill btn-pill--outline" href="{{ page.slidesurl }}">Slides</a>{% endif %}
+        {% if page.codeurl %}<a class="btn-pill btn-pill--outline" href="{{ page.codeurl }}">Code</a>{% endif %}
+        {% if page.citation %}<a class="btn-pill btn-pill--outline" href="#cite">Cite</a>{% endif %}
+      </div>
+    </header>
+
+    {% if page.image %}
+    <figure class="pub-page__figure">
+      <img src="{{ base_path }}{{ page.image }}" alt="{{ page.image_alt | default: 'Overview figure of the method' }}">
+    </figure>
+    {% endif %}
+
+    <section class="pub-page__abstract" aria-labelledby="abstract-h">
+      <h2 id="abstract-h" class="label">Abstract</h2>
+      <div itemprop="abstract">{{ content }}</div>
+    </section>
+
+    {% if page.citation %}
+    <section class="pub-page__cite" id="cite" aria-labelledby="cite-h">
+      <h2 id="cite-h" class="label">Recommended citation</h2>
+      <div class="cite__box">
+        <p class="cite__text" id="cite-text">{{ page.citation }}</p>
+        <button type="button" class="btn-pill btn-pill--sm btn-pill--outline copy-btn" data-copy="#cite-text">Copy</button>
+      </div>
+    </section>
+    {% endif %}
+  </article>
+</div>

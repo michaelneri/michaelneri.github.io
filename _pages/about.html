@@ -1,0 +1,130 @@
+---
+permalink: /
+title: ""
+layout: home
+author_profile: false
+redirect_from:
+  - /about/
+  - /about.html
+---
+{% include base_path %}
+
+<section class="hero" aria-label="Introduction">
+  <div class="hero__text">
+    <p class="eyebrow">Ciao! Moikka!</p>
+    <h1 class="hero__name">Michael Neri</h1>
+    <p class="hero__role">Postdoctoral Research Fellow, <a href="https://research.tuni.fi/arg/">Audio Research Group</a> · Tampere University, Finland</p>
+    <p class="hero__lead">I work on AI that understands scenes through sound — from detecting replayed and deepfake speech with multi-channel audio to estimating how far away a speaker is. Most of my work sits in the DCASE community.</p>
+    <div class="links">
+      <a class="btn-pill btn-pill--solid" href="mailto:michael.neri@tuni.fi"><i class="fas fa-envelope" aria-hidden="true"></i> michael.neri@tuni.fi</a>
+      <a class="btn-pill btn-pill--outline" href="https://scholar.google.com/citations?user=4Gwv5dgAAAAJ&amp;hl=en">Google Scholar</a>
+      <a class="btn-pill btn-pill--outline" href="https://orcid.org/0000-0002-6212-9139">ORCID</a>
+      <a class="btn-pill btn-pill--outline" href="https://github.com/michaelneri">GitHub</a>
+      <a class="btn-pill btn-pill--outline" href="https://www.researchgate.net/profile/Michael-Neri-2">ResearchGate</a>
+    </div>
+  </div>
+  <div class="hero__photo">
+    <img src="{{ base_path }}/images/profile-square.jpg" alt="Portrait of Michael Neri" width="640" height="640">
+  </div>
+</section>
+
+<section class="highlights" aria-label="Highlights">
+  <div class="card">
+    <p class="kicker">Fellowship · 2026</p>
+    <h3>Tampere IAS Postdoctoral Fellow</h3>
+    <p>Two-year project on audio deepfake detection using spatial audio. <a href="https://research.tuni.fi/tampere-ias/">Tampere IAS</a></p>
+  </div>
+  <div class="card">
+    <p class="kicker">Recognition · from 2027</p>
+    <h3>EURASIP Academy Member</h3>
+    <p>Selected for the <a href="https://academy.eurasip.org/">EURASIP Academy</a> programme.</p>
+  </div>
+  <div class="card">
+    <p class="kicker">Ph.D. · 2025</p>
+    <h3>Doctor Europaeus, Roma Tre</h3>
+    <p>Scene Understanding with Sound using AI Techniques. <a href="https://theses.eurasip.org/document/scene-understanding-with-sound-using-artificial-intelligence-techniques/">Read the thesis</a></p>
+  </div>
+</section>
+
+<section id="research" class="research" aria-labelledby="research-h">
+  <h2 id="research-h">What I work on</h2>
+
+  <div class="research-row">
+    <figure class="fig">
+      <a class="fig-zoom" href="{{ base_path }}/images/figures/replay-light.svg" data-dark="{{ base_path }}/images/figures/replay-dark.svg">
+        <img class="fig--light" src="{{ base_path }}/images/figures/replay-light.svg" alt="A human talker and a loudspeaker radiate sound with different directional patterns; a microphone array turns each into an acoustic map over azimuth and elevation, and a small CNN labels it genuine or replay." loading="lazy">
+        <img class="fig--dark" src="{{ base_path }}/images/figures/replay-dark.svg" alt="" aria-hidden="true" loading="lazy">
+        <span class="fig-zoom__hint" aria-hidden="true">Tap to enlarge</span><span class="sr-only"> (open larger)</span>
+      </a>
+    </figure>
+    <div class="research-text">
+      <h3>Replay &amp; deepfake speech detection</h3>
+      <p>People and loudspeakers radiate sound in different directions. Beamforming a multi-channel recording over an azimuth–elevation grid turns that difference into an acoustic map, and a CNN with about 6k parameters tells genuine speech from replay.</p>
+      <p class="paper-links"><a href="https://arxiv.org/abs/2602.16399">Acoustic maps · EUSIPCO 2026</a> · <a href="https://ieeexplore.ieee.org/document/10994395">Learnable beamformer · IEEE OJSP</a></p>
+    </div>
+  </div>
+
+  <div class="research-row research-row--flip">
+    <figure class="fig">
+      <a class="fig-zoom" href="{{ base_path }}/images/figures/distance-light.svg" data-dark="{{ base_path }}/images/figures/distance-dark.svg">
+        <img class="fig--light" src="{{ base_path }}/images/figures/distance-light.svg" alt="A room impulse response: the direct-path spike after a delay tau, sparse early reflections up to the mixing time, then decaying late reverberation." loading="lazy">
+        <img class="fig--dark" src="{{ base_path }}/images/figures/distance-dark.svg" alt="" aria-hidden="true" loading="lazy">
+        <span class="fig-zoom__hint" aria-hidden="true">Tap to enlarge</span><span class="sr-only"> (open larger)</span>
+      </a>
+    </figure>
+    <div class="research-text">
+      <h3>How far away is the speaker?</h3>
+      <p>From a single microphone, the room impulse response holds the answer. With synchronised capture, the propagation delay alone gives 0.14 m error; without it, the model falls back on reverberation (1.29 m), and early reflections carry the most information.</p>
+      <p class="paper-links"><a href="https://arxiv.org/abs/2605.07694">Early vs. late reverberation · IWAENC 2026</a></p>
+    </div>
+  </div>
+
+  <div class="research-row">
+    <figure class="fig">
+      <a class="fig-zoom" href="{{ base_path }}/images/figures/pcqa-light.svg" data-dark="{{ base_path }}/images/figures/pcqa-dark.svg">
+        <img class="fig--light" src="{{ base_path }}/images/figures/pcqa-light.svg" alt="A distorted point cloud is split into patches; structure and texture features of each patch are pooled with learned weights into a predicted mean opinion score." loading="lazy">
+        <img class="fig--dark" src="{{ base_path }}/images/figures/pcqa-dark.svg" alt="" aria-hidden="true" loading="lazy">
+        <span class="fig-zoom__hint" aria-hidden="true">Tap to enlarge</span><span class="sr-only"> (open larger)</span>
+      </a>
+    </figure>
+    <div class="research-text">
+      <h3>Point cloud quality, no reference needed</h3>
+      <p>PST-PCQA scores a point cloud patch by patch from structure and texture features, then pools them with learned weights into a predicted MOS. It is small enough for real-time use on low-power devices.</p>
+      <p class="paper-links"><a href="https://arxiv.org/abs/2503.15001">PST-PCQA · IEEE Trans. Broadcasting</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="news" class="news" aria-labelledby="news-h">
+  {% include home/news.html shown=5 %}
+</section>
+
+<dialog id="fig-dialog" class="fig-dialog" aria-label="Enlarged figure">
+  <form method="dialog" class="fig-dialog__bar">
+    <span class="fig-dialog__note fig-dialog__note--wide">Esc or Close to go back</span><span class="fig-dialog__note fig-dialog__note--touch">Swipe sideways to see it all</span>
+    <button class="btn-pill btn-pill--outline" value="close">Close</button>
+  </form>
+  <div class="fig-dialog__scroll"><img id="fig-dialog-img" src="" alt=""></div>
+</dialog>
+
+<section class="background" aria-labelledby="bg-h">
+  <h2 id="bg-h">Background</h2>
+  <div class="background__cols">
+    <div>
+      <h3 class="label">Education</h3>
+      <p><strong>Ph.D., Applied Electronics</strong> — Roma Tre University, 2025</p>
+      <p><strong>M.Sc., ICT for Internet &amp; Multimedia</strong> — University of Padua, 2021</p>
+      <p><strong>B.Sc., Information Engineering</strong> — University of Padua, 2019</p>
+      <p class="muted">Visiting Ph.D. student, Tampere University, 2023</p>
+    </div>
+    <div>
+      <h3 class="label">Service</h3>
+      <p>IEEE &amp; EURASIP Member</p>
+      <p>Editorial Manager, <em>Signal Processing: Image Communication</em> (Elsevier)</p>
+      <p>Reviewer for IEEE TASLP, TIP, TMM, ICASSP, WASPAA, DCASE and more</p>
+      <p><a href="{{ base_path }}/cv/">Full details in my CV →</a></p>
+    </div>
+  </div>
+</section>
+
+<script src="{{ base_path }}/assets/js/figure-zoom.js" defer></script>

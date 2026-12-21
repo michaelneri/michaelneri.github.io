@@ -1,0 +1,1 @@
+{% comment %} Authors = the part of `citation` before the quoted title; your name in bold. {% endcomment %}{% assign _a = include.post.citation | split: ', "' | first | replace: 'M. Neri', '<strong>M. Neri</strong>' %}{{ _a }}

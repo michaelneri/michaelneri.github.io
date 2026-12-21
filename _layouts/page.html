@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{% include base_path %}
+{% comment %}
+  Inner page layout (Publications, CV, ...). Front matter:
+  title, eyebrow (small label above the title), lead (one-line intro).
+{% endcomment %}
+<div id="main" role="main" class="site-page">
+  <header class="page-head">
+    {% if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.lead %}<p class="lead">{{ page.lead | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% endif %}
+  </header>
+  <div class="page-body">
+    {{ content }}
+  </div>
+</div>

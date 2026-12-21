@@ -1,0 +1,27 @@
+{% comment %}
+  Home page news: the latest N items are always visible, the rest sit in a
+  native <details> block (works without JavaScript). Edit items in _data/news.yml.
+{% endcomment %}
+{% assign items = site.data.news %}
+{% assign shown = include.shown | default: 5 %}
+
+<div class="news-head">
+  <h2 id="news-h">News</h2>
+  <p class="news-count">Latest {{ shown }} of {{ items.size }}</p>
+</div>
+
+<ol class="news-list">
+  {% for n in items limit: shown %}{% include home/news-item.html item=n %}{% endfor %}
+</ol>
+
+{% if items.size > shown %}
+<details class="news-more">
+  <summary class="btn-pill btn-pill--outline">
+    <span class="news-more__closed">Show all {{ items.size }} news</span>
+    <span class="news-more__open">Show fewer</span>
+  </summary>
+  <ol class="news-list news-list--rest">
+    {% for n in items offset: shown %}{% include home/news-item.html item=n %}{% endfor %}
+  </ol>
+</details>
+{% endif %}
